@@ -1,0 +1,677 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Glowify - Special Offers{% endblock %}
+
+{% block content %}
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    /* ===== Color Variables ===== */
+    :root {
+        --primary-gradient: linear-gradient(135deg, #FF6FAE, #FF4D94, #F72585);
+        --secondary: #00A6ED;
+        --btn-hover-primary: #B7104D;
+        --btn-hover-secondary: #F8AFC2;
+        --text-dark: #2E2E2E;
+        --text-light: #9A9AA5;
+        --accent-1: #F3F3F3;
+        --accent-2: #D9D9D9;
+        --accent-3: #FFE3EC;
+        --accent-4: #F3D6E2;
+        --icon: #4147D5;
+    }
+
+    /* ===== Base Styles ===== */
+    .offers-page {
+        font-family: 'Inter', sans-serif;
+        color: var(--text-dark);
+        background-color: #fff;
+        line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* ===== Hero Carousel (full width inside container) ===== */
+ .hero {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    max-width: 1350px;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: 0.5s;
+  }
+
+  .hero-img.active {
+    opacity: 1;
+  }
+
+  .hero-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: #ff4d8d;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 5;
+    text-decoration: none;
+  }
+
+  .hero-btn:hover {
+    background: #e6005c;
+    transform: scale(1.05);
+  }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .arrow.left {
+    left: 10px;
+  }
+
+  .arrow.right {
+    right: 10px;
+  }
+
+    /* ===== BOGO Section ===== */
+    .bogo-section {
+        margin: 60px 0;
+    }
+    .bogo-section h2 {
+        font-size: 2.5rem;
+        text-align: center;
+        color: var(--text-dark);
+        margin-bottom: 40px;
+        position: relative;
+    }
+    .bogo-section h2:after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 10px;
+        background: var(--primary-gradient);
+        margin: 15px auto 0;
+        border-radius: 2px;
+    }
+    .bogo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+    .bogo-card {
+        background: white;
+        border: 1px solid var(--accent-2);
+        border-radius: 20px;
+        padding: 30px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+    .bogo-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--secondary);
+        box-shadow: 0 15px 30px rgba(0,166,237,0.1);
+    }
+    .bogo-card img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+    .bogo-card h3 {
+        font-size: 1rem;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+    }
+    .bogo-card p {
+        color: var(--text-light);
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+    .price-block {
+        margin-bottom: 25px;
+    }
+    .new-price {
+        color: var(--icon);
+        font-size: 1rem;
+        font-weight: 700;
+        margin-right: 10px;
+    }
+    .old-price {
+        text-decoration: line-through;
+        color: var(--text-light);
+        font-size: 1.1rem;
+    }
+    .btn-add-to-cart {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-add-to-cart:hover {
+        background: var(--btn-hover-primary);
+        box-shadow: 0 5px 15px rgba(183, 16, 77, 0.4);
+        transform: scale(1.05);
+    }
+
+    /* ===== Exclusive Kit ===== */
+    .exclusive-kit {
+        border-radius: 30px;
+        margin: 60px 0;
+        overflow: hidden;
+    }
+  .kit-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+    .kit-image {
+        flex: 1 1 80%;
+        min-width: 280px;
+        padding: 10px;
+    }
+    .kit-image img {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 20px;
+        display: block;
+    }
+    .kit-content {
+        flex: 1 1 55%;
+        padding: 40px 30px;
+        text-align: left;
+    }
+    .exclusive-kit h2 {
+        font-size: 1.1rem;
+        color: var(--text-dark);
+        margin-bottom: 5px;
+    }
+    .kit-description {
+        max-width: 600px;
+        margin-bottom: 25px;
+        color: var(--text-dark);
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+    .kit-price-block {
+        margin-bottom: 30px;
+    }
+    .kit-price-block .new-price {
+        font-size: 1.5rem;
+        margin-right: 15px;
+        color: rgb(240, 79, 105);
+    }
+    .kit-price-block .old-price {
+        font-size: 1.3rem;
+        margin-right: 15px;
+    }
+    .save-badge {
+        background: var(--secondary);
+        color: white;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        display: inline-block;
+    }
+    .btn-claim {
+        background: var(--secondary);
+        color: white;
+        border: none;
+        padding: 10px 50px;
+        border-radius: 50px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-claim:hover {
+        background: var(--btn-hover-secondary);
+        color: var(--text-dark);
+        box-shadow: 0 5px 20px rgba(248, 175, 194, 0.6);
+    }
+
+    /* ===== Inner Circle Newsletter ===== */
+    .inner-circle {
+        background: rgb(163, 56, 92);
+        border-radius: 30px;
+        padding: 10px 10px;
+        margin: 60px 0;
+        text-align: center;
+        border: 1px solid var(--accent-2);
+    }
+    .inner-circle h3 {
+        font-size: 2.2rem;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+    }
+    .inner-circle p {
+        color: var(--text-light);
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .newsletter-form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .newsletter-form input {
+        flex: 1;
+        min-width: 250px;
+        padding: 15px 20px;
+        border: 1px solid var(--accent-2);
+        border-radius: 50px;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        outline: none;
+        transition: border 0.3s;
+    }
+    .newsletter-form input:focus {
+        border-color: var(--secondary);
+    }
+    .btn-register {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .btn-register:hover {
+        background: var(--btn-hover-primary);
+        transform: scale(1.02);
+    }
+
+    /* ===== Messages Styling ===== */
+    .messages {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px 0;
+    }
+    .messages li {
+        padding: 12px 20px;
+        border-radius: 50px;
+        font-weight: 500;
+    }
+    .messages .success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    .messages .warning {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+    }
+    .messages .error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    /* ===== Responsive overall ===== */
+    @media (max-width: 768px) {
+        .bogo-section h2 { font-size: 2rem; }
+        .exclusive-kit h2 { font-size: 2rem; }
+        .inner-circle h3 { font-size: 1.8rem; }
+        .inner-circle { padding: 40px 20px; }
+        .kit-price-block .new-price { font-size: 1.8rem; }
+
+        /* stack kit columns on mobile */
+        .kit-container {
+            flex-direction: column;
+        }
+        .kit-image, .kit-content {
+            flex: 1 1 auto;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+        .kit-content {
+            padding-top: 0;
+        }
+    }
+
+
+    /* ========================= */
+/* TABLET (max-width:1024px) */
+/* ========================= */
+
+@media (max-width:1024px){
+
+.hero-banner{
+    height:380px;
+}
+
+.hero-btn{
+    padding:12px 26px;
+    font-size:16px;
+}
+
+.bogo-card img{
+    height:320px;
+}
+
+.kit-container{
+    gap:25px;
+}
+
+.kit-image img{
+    max-height:260px;
+}
+
+.inner-circle h3{
+    font-size:2rem;
+}
+
+}
+
+
+/* ========================= */
+/* MOBILE (max-width:768px) */
+/* ========================= */
+
+@media (max-width:768px){
+
+.hero-banner{
+    height:300px;
+}
+
+.hero-btn{
+    bottom:20px;
+    right:20px;
+    padding:10px 22px;
+    font-size:14px;
+}
+
+.arrow{
+    width:35px;
+    height:35px;
+    font-size:22px;
+}
+
+.bogo-section h2{
+    font-size:2rem;
+}
+
+.bogo-card img{
+    height:260px;
+}
+
+.bogo-card{
+    padding:20px 15px;
+}
+
+.kit-container{
+    flex-direction:column;
+}
+
+.kit-image,
+.kit-content{
+    width:100%;
+    text-align:center;
+}
+
+.kit-content{
+    padding:20px;
+}
+
+.newsletter-form{
+    flex-direction:column;
+}
+
+.newsletter-form input{
+    width:100%;
+}
+
+.btn-register{
+    width:100%;
+}
+
+}
+
+
+/* ========================= */
+/* SMALL MOBILE (max-width:480px) */
+/* ========================= */
+
+@media (max-width:480px){
+
+.hero-banner{
+    height:240px;
+}
+
+.hero-btn{
+    font-size:12px;
+    padding:8px 18px;
+    bottom:15px;
+    right:15px;
+}
+
+.bogo-section h2{
+    font-size:1.6rem;
+}
+
+.bogo-card img{
+    height:220px;
+}
+
+.new-price{
+    font-size:1.2rem;
+}
+
+.old-price{
+    font-size:1rem;
+}
+
+.btn-add-to-cart{
+    padding:10px 20px;
+    font-size:14px;
+}
+
+.kit-price-block .new-price{
+    font-size:1.4rem;
+}
+
+.kit-price-block .old-price{
+    font-size:1.1rem;
+}
+
+.inner-circle h3{
+    font-size:1.5rem;
+}
+
+.inner-circle p{
+    font-size:0.9rem;
+}
+
+}
+</style>
+
+<div class="offers-page">
+    <div class="container">
+
+        <div class="hero-container">
+  <div class="hero">
+    <div class="hero-banner">
+      {% for hero in hero_images %}
+      <img src="{{ hero.image.url }}" class="hero-img slide {% if forloop.first %}active{% endif %}">
+      {% endfor %}
+
+      <a href="{% url 'store:shop' %}" class="hero-btn">Shop Now</a>
+      <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+      <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- Buy 1 Get 1 Free (dynamic) -->
+<section class="bogo-section">
+    <h2>Buy 1 Get 1 Free</h2>
+    <div class="bogo-grid">
+        {% for offer in bogo_offers %}
+        <div class="bogo-card">
+            {% if offer.image %}
+                {% if offer.product %}
+                    <a href="{% url 'store:product_detail' offer.product.id %}" class="image-link">
+                        <img src="{{ offer.image.url }}" alt="{{ offer.title }}">
+                    </a>
+                {% else %}
+                    <img src="{{ offer.image.url }}" alt="{{ offer.title }}">
+                {% endif %}
+            {% endif %}
+
+            {% if offer.product %}
+                <a href="{% url 'store:product_detail' offer.product.id %}" class="title-link">
+                    <h3>{{ offer.title }}</h3>
+                </a>
+            {% else %}
+                <h3>{{ offer.title }}</h3>
+            {% endif %}
+
+            <p>{{ offer.description }}</p>
+            <div class="price-block">
+                <span class="new-price">₹{{ offer.new_price|floatformat:0 }}</span>
+                <span class="old-price">₹{{ offer.old_price|floatformat:0 }}</span>
+            </div>
+            <!-- "Add to Cart" could link to cart action later -->
+            <a href="#" class="btn-add-to-cart">Add to Cart</a>   
+        </div>
+        {% empty %}
+        <p>No BOGO offers available at the moment.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+        <!-- Exclusive Kit (dynamic) with image left, content right -->
+        {% if exclusive_kit %}
+        <section class="exclusive-kit">
+            <div class="kit-container">
+                {% if exclusive_kit.image %}
+                <div class="kit-image">
+                    <img src="{{ exclusive_kit.image.url }}" alt="{{ exclusive_kit.title }}">
+                </div>
+                {% endif %}
+                <div class="kit-content">
+                    <h2>{{ exclusive_kit.title }}</h2>
+                    <p class="kit-description">{{ exclusive_kit.description|linebreaksbr }}</p>
+                    <div class="kit-price-block">
+                        <span class="new-price">₹{{ exclusive_kit.new_price|floatformat:0 }}</span>
+                        <span class="old-price">₹{{ exclusive_kit.old_price|floatformat:0 }}</span>
+                        <span class="save-badge">Save {{ exclusive_kit.discount_percentage }} %</span>
+                    </div>
+                    <!-- Link to claim offer view -->
+<a href="#" class="btn-claim">Claim This Offer</a>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Join The Inner Circle Newsletter -->
+        <section class="inner-circle">
+            <h3>Join The Inner Circle</h3>
+            <p>Start an exclusive early access to new launches, exclusive offers and skincare tips.</p>
+
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+<form class="newsletter-form" method="post" action="#">
+                    {% csrf_token %}
+                <input type="email" name="email" placeholder="Enter You Email" required>
+                <button type="submit" class="btn-register">Register</button>
+            </form>
+        </section>
+
+    </div>
+</div>
+
+<!-- Simple JavaScript for Carousel -->
+<script>
+
+     let slides = document.querySelectorAll('.hero-img.slide');
+  let current = 0;
+  function showSlide(index) {
+    slides.forEach((slide, i) => { slide.classList.toggle('active', i === index) });
+    current = index;
+  }
+  function nextSlide() { showSlide(current + 1 >= slides.length ? 0 : current + 1); }
+  function prevSlide() { showSlide(current - 1 < 0 ? slides.length - 1 : current - 1); }
+  setInterval(() => { nextSlide(); }, 5000);
+
+</script>
+{% endblock %}

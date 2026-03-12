@@ -1,0 +1,440 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .success-wrapper {
+        max-width: 1100px;
+        margin: 60px auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        padding: 0 20px;
+    }
+
+    .success-left {
+        background: white;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .success-right {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        align-self: start;
+    }
+
+    .success-icon {
+        font-size: 48px;
+        color: #28a745;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 28px;
+        font-weight: 600;
+        margin: 10px 0 5px;
+    }
+
+    .order-numbers {
+        font-size: 16px;
+        color: #6c757d;
+        margin: 10px 0;
+    }
+
+    .order-numbers strong {
+        color: #2E2E2E;
+    }
+
+    .order-date {
+        font-size: 14px;
+        color: #9A9AA5;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+    }
+
+    .section {
+        margin-top: 25px;
+    }
+
+    .section h4 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #2E2E2E;
+    }
+
+    .billing-details p {
+        margin: 5px 0;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .billing-details strong {
+        font-weight: 600;
+        color: #2E2E2E;
+    }
+
+    .delivery-box {
+        background: #f8f0f5;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+
+    .delivery-box p {
+        margin: 5px 0;
+        font-size: 15px;
+    }
+
+    .delivery-box .delivery-date {
+        font-weight: 600;
+        font-size: 18px;
+        color: #F72585;
+    }
+
+    .delivery-box .courier {
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+    .track-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 30px;
+        background: #F72585;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.3s;
+    }
+
+    .track-btn:hover {
+        background: #d01b6e;
+    }
+
+    .summary-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .item-details {
+        flex: 1;
+    }
+
+    .item-name {
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .item-shade {
+        font-size: 13px;
+        color: #9A9AA5;
+        margin-bottom: 4px;
+    }
+
+    .item-qty {
+        font-size: 13px;
+        color: #6c757d;
+    }
+
+    .item-price {
+        font-weight: 600;
+        color: #2E2E2E;
+    }
+
+    .summary-table {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 15px;
+    }
+
+    .summary-row.total {
+        border-top: 2px solid #F72585;
+        margin-top: 10px;
+        padding-top: 15px;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .summary-row.total .value {
+        color: #F72585;
+    }
+
+    .link-track {
+        display: block;
+        text-align: center;
+        margin-top: 25px;
+        color: #F72585;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .link-track:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+        .success-wrapper {
+            grid-template-columns: 1fr;
+        }
+    }
+    /* ========================= */
+/* TABLET (max-width:1024px) */
+/* ========================= */
+
+@media (max-width:1024px){
+
+.success-wrapper{
+    max-width:95%;
+    gap:25px;
+}
+
+.success-left{
+    padding:30px;
+}
+
+.success-right{
+    padding:22px;
+}
+
+h2{
+    font-size:26px;
+}
+
+.summary-title{
+    font-size:18px;
+}
+
+}
+
+
+/* ========================= */
+/* MOBILE (max-width:768px) */
+/* ========================= */
+
+@media (max-width:768px){
+
+.success-wrapper{
+    grid-template-columns:1fr;
+    margin:40px auto;
+}
+
+.success-left,
+.success-right{
+    padding:22px;
+}
+
+h2{
+    font-size:24px;
+}
+
+.success-icon{
+    font-size:40px;
+}
+
+.order-item{
+    flex-direction:column;
+    gap:6px;
+}
+
+.item-price{
+    align-self:flex-start;
+}
+
+.track-btn{
+    width:100%;
+    text-align:center;
+}
+
+.summary-row{
+    font-size:14px;
+}
+
+.summary-row.total{
+    font-size:16px;
+}
+
+}
+
+
+/* ========================= */
+/* SMALL MOBILE (max-width:480px) */
+/* ========================= */
+
+@media (max-width:480px){
+
+.success-wrapper{
+    margin:25px auto;
+    padding:0 10px;
+}
+
+.success-left,
+.success-right{
+    padding:18px;
+    border-radius:12px;
+}
+
+h2{
+    font-size:20px;
+}
+
+.order-numbers{
+    font-size:14px;
+}
+
+.order-date{
+    font-size:12px;
+}
+
+.section h4{
+    font-size:16px;
+}
+
+.billing-details p{
+    font-size:14px;
+}
+
+.delivery-box{
+    padding:12px;
+}
+
+.delivery-box .delivery-date{
+    font-size:16px;
+}
+
+.track-btn{
+    padding:10px 20px;
+    font-size:14px;
+}
+
+.summary-row{
+    font-size:13px;
+}
+
+.summary-row.total{
+    font-size:15px;
+}
+
+}
+</style>
+
+<div class="success-wrapper">
+    <!-- LEFT SECTION -->
+    <div class="success-left">
+        <div class="success-icon">✅</div>
+        <h2>Thank you for Your Purchase!</h2>
+
+        <!-- Order Numbers (two lines as in image) -->
+        <div class="order-numbers">
+            <div><strong>1. Order No #{{ order.id }}</strong></div>
+            {% if order.secondary_id %}
+            <div><strong>2. Order No #{{ order.secondary_id }}</strong></div>
+            {% else %}
+            <div><strong>2. Order No #{{ order.id }}9</strong></div>  <!-- dummy second number if needed -->
+            {% endif %}
+        </div>
+
+        <!-- Order Date -->
+        <div class="order-date">
+            {{ order.created_at|date:"M j, Y" }} at {{ order.created_at|time:"g:i A" }}
+        </div>
+
+        <!-- Billing Address -->
+        <div class="section">
+            <h4>Billing Address:</h4>
+            <div class="billing-details">
+                <p><strong>Name:</strong> {{ order.full_name }}</p>
+                <p><strong>Address:</strong> {{ order.address }}, {{ order.city }}.</p>
+                <p><strong>Phone No:</strong> {{ order.phone }}</p>
+                <!-- Email is not shown in image, but you can include if needed -->
+            </div>
+        </div>
+
+        <!-- Estimated Delivery -->
+        <div class="section">
+            <h4>Estimated Delivery</h4>
+            <div class="delivery-box">
+                <p class="delivery-date">{{ order.estimated_delivery|default:"Thursday, March 03rd" }}</p>
+                <p class="courier">via premium express courier</p>
+            </div>
+        </div>
+
+        <!-- Track Order Button -->
+{% if order %}
+    <a href="{% url 'store:track_order' order.id %}" class="track-btn">Track Order</a>
+{% endif %}    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="success-right">
+        <h3 class="summary-title">Order Summary</h3>
+
+        {% for item in order.items.all %}
+        <div class="order-item">
+            <div class="item-details">
+                <div class="item-name">{{ item.product.name }}</div>
+                <div class="item-shade">Shade - 
+                    {% if item.product.shade %}
+                        {{ item.product.shade }}
+                    {% else %}
+                        {% cycle 'Rose Blush' 'Ruby Desire' as shade %}
+                        {{ shade }}
+                    {% endif %}
+                </div>
+                <div class="item-qty">Qty: {{ item.quantity }}</div>
+            </div>
+            <div class="item-price">₹{{ item.price }}</div>
+        </div>
+        {% empty %}
+        <p>No items in this order.</p>
+        {% endfor %}
+
+       <!-- Summary Table -->
+<div class="summary-table">
+    <div class="summary-row">
+        <span>Subtotal</span>
+        <span>₹{{ subtotal|floatformat:0 }}</span>
+    </div>
+    <div class="summary-row">
+        <span>Estimated Shipping GST</span>
+        <span>₹{{ shipping_gst|floatformat:0 }}</span>
+    </div>
+    <div class="summary-row total">
+        <span>Total</span>
+<span class="value">₹{{ order.total_amount }}</span>
+    </div>
+</div>
+
+        <!-- Secondary Track Order Link (as in image) -->
+<a href="{% url 'store:track_order' order.id %}" class="link-track">Link to Track Order</a>    </div>
+</div>
+
+{% endblock %}

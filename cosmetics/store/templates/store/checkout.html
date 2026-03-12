@@ -1,0 +1,550 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #F3F3F3;
+        color: #2E2E2E;
+    }
+
+    .checkout-wrapper {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+
+    .checkout-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    .checkout-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        align-items: start;
+    }
+
+    /* LEFT SECTION */
+    .checkout-left {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .checkout-box {
+        margin-bottom: 30px;
+    }
+
+    .checkout-box h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .checkout-box input,
+    .checkout-box textarea,
+    .checkout-box select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #D9D9D9;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .checkout-box input:focus,
+    .checkout-box textarea:focus,
+    .checkout-box select:focus {
+        outline: none;
+        border-color: #FF4D94;
+    }
+
+    /* Two-column layout for name fields */
+    .name-row {
+        display: flex;
+        gap: 15px;
+    }
+
+    .name-row input {
+        flex: 1;
+    }
+
+    /* Radio & label styling */
+    .shipping-option,
+    .payment-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        color: #2E2E2E;
+    }
+
+    .shipping-option input[type="radio"],
+    .payment-option input[type="radio"] {
+        width: auto;
+        margin: 0;
+    }
+
+    .shipping-detail {
+        margin-left: 28px;
+        /* align under the radio */
+        font-size: 13px;
+        color: #9A9AA5;
+        margin-bottom: 15px;
+    }
+
+    /* Credit card fields (hidden by default) */
+    #card-fields {
+        margin-top: 15px;
+        padding: 15px;
+        background: #F9F9F9;
+        border-radius: 8px;
+        display: none;
+    }
+
+    #card-fields .row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 12px;
+    }
+
+    #card-fields .row input {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    /* Place order button */
+    .place-order-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        background: linear-gradient(90deg, #FF6FAE, #FF4D94, #F72585);
+        transition: 0.3s;
+    }
+
+    .place-order-btn:hover {
+        background: #B7104D;
+    }
+
+    /* RIGHT SECTION (Order Summary) */
+    .checkout-right {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 30px;
+    }
+
+    .summary-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .product-name {
+        color: #2E2E2E;
+    }
+
+    .product-price {
+        color: #9A9AA5;
+    }
+
+    .total-box {
+        border-top: 1px solid #D9D9D9;
+        margin-top: 15px;
+        padding-top: 15px;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .total-price {
+        color: #F72585;
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    /* Responsive */
+    @media(max-width: 900px) {
+        .checkout-container {
+            grid-template-columns: 1fr;
+        }
+
+        .checkout-right {
+            position: relative;
+            top: 0;
+        }
+
+        .name-row {
+            flex-direction: column;
+            gap: 0;
+        }
+    }
+
+    /* ========================= */
+/* TABLET (max-width: 992px) */
+/* ========================= */
+
+@media (max-width:992px){
+
+    .checkout-wrapper{
+        margin:40px auto;
+    }
+
+    .checkout-container{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .checkout-right{
+        position:relative;
+        top:0;
+        max-width:500px;
+        margin:auto;
+    }
+
+}
+
+
+/* ========================= */
+/* MOBILE (max-width: 768px) */
+/* ========================= */
+
+@media (max-width:768px){
+
+    .checkout-title{
+        font-size:24px;
+        text-align:center;
+    }
+
+    .checkout-left{
+        padding:20px;
+    }
+
+    .checkout-right{
+        padding:20px;
+    }
+
+    .name-row{
+        flex-direction:column;
+        gap:0;
+    }
+
+    #card-fields .row{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .checkout-box input,
+    .checkout-box textarea,
+    .checkout-box select{
+        padding:10px;
+        font-size:14px;
+    }
+
+}
+
+
+/* ========================= */
+/* SMALL MOBILE (max-width:480px) */
+/* ========================= */
+
+@media (max-width:480px){
+
+    .checkout-wrapper{
+        margin:25px auto;
+        padding:0 15px;
+    }
+
+    .checkout-title{
+        font-size:22px;
+    }
+
+    .checkout-box h3{
+        font-size:16px;
+    }
+
+    .order-item{
+        font-size:13px;
+    }
+
+    .total-price{
+        font-size:15px;
+    }
+
+    .place-order-btn{
+        padding:13px;
+        font-size:15px;
+    }
+
+}
+</style>
+
+<div class="checkout-wrapper">
+    <h2 class="checkout-title">Checkout</h2>
+
+    <div class="checkout-container">
+        <!-- LEFT SIDE: FORM -->
+        <div class="checkout-left">
+            <form method="POST" id="checkout-form">
+                {% csrf_token %}
+
+                <!-- 1. SHIPPING ADDRESS -->
+                <div class="checkout-box">
+                    <h3>1. Shipping Address</h3>
+                    <p style="font-size:14px; color:#9A9AA5; margin-bottom:15px;">
+                        Please enter your delivery details below to proceed.
+                    </p>
+                    <div class="name-row">
+                        <input type="text" name="first_name" placeholder="First Name*" required>
+                        <input type="text" name="last_name" placeholder="Last Name">
+                    </div>
+                    <input type="tel" name="mobile" placeholder="Mobile No*" required>
+                    <textarea name="address" placeholder="Address*" rows="2" required></textarea>
+                    <input type="text" name="city" placeholder="City*" required>
+                    <input type="text" name="state" placeholder="State*" required>
+                    <input type="text" name="pincode" placeholder="Pin code*" required>
+                </div>
+
+                <!-- 2. SHIPPING METHOD -->
+                <div class="checkout-box">
+                    <h3>2. Shipping Method</h3>
+                    <label class="shipping-option">
+                        <input type="radio" name="shipping" value="standard" checked>
+                        <strong>Standard Delivery</strong>
+                    </label>
+                    <div class="shipping-detail">3‑5 Business Days · ₹50</div>
+
+                    <label class="shipping-option">
+                        <input type="radio" name="shipping" value="express">
+                        <strong>Express Delivery</strong>
+                    </label>
+                    <div class="shipping-detail">1‑2 Business Days · ₹100</div>
+                </div>
+
+                <!-- 3. PAYMENT METHOD -->
+                <div class="checkout-box">
+                    <h3>3. Payment Method</h3>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="credit" id="pay-credit" checked>
+                        Credit Card
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="netbanking" id="pay-netbanking">
+                        Net Banking
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="upi" id="pay-upi">
+                        UPI
+                    </label>
+
+                    <!-- Credit Card Fields (shown only when Credit Card is selected) -->
+                    <div id="card-fields">
+                        <div class="row">
+                            <input type="text" name="card_number" placeholder="Card Number*" pattern="\d*"
+                                maxlength="19">
+                        </div>
+                        <div class="row">
+                            <input type="text" name="expiry" placeholder="Expiry Date* (MM/YY)" maxlength="5">
+                            <input type="text" name="cvv" placeholder="CVV*" maxlength="3" pattern="\d*">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="pay-btn" class="place-order-btn">Place Order</button>
+            </form>
+        </div>
+
+        <!-- RIGHT SIDE: ORDER SUMMARY -->
+        <div class="checkout-right">
+            <h3 class="summary-title">Order Summary</h3>
+            {% for item in cart_items %}
+            <div class="order-item">
+                <span class="product-name">{{ item.product.name }} × {{ item.quantity }}</span>
+                <span class="product-price">₹{{ item.product.price }}</span>
+            </div>
+            {% endfor %}
+
+            <!-- Hidden input for subtotal (passed from view) -->
+            <input type="hidden" id="subtotal-value" value="{{ subtotal }}">
+
+            <div class="total-box">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span>₹{{ subtotal }}</span>
+                </div>
+                <div class="total-row">
+                    <span>Shipping</span>
+                    <span id="shipping-cost">₹50</span>
+                </div>
+                <div class="total-row">
+                    <span>GST (5%)</span>
+                    <span id="gst-amount">₹0</span>
+                </div>
+                <div class="total-row">
+                    <strong>Total</strong>
+                    <span class="total-price" id="total-amount">₹{{ total|default:subtotal|add:50 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Razorpay script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ----- SHOW/HIDE CARD FIELDS (unchanged) -----
+    const creditRadio = document.getElementById('pay-credit');
+    const cardFields = document.getElementById('card-fields');
+    const paymentRadios = document.querySelectorAll('input[name="payment"]');
+    function toggleCardFields() {
+        if (creditRadio.checked) {
+            cardFields.style.display = 'block';
+            document.querySelectorAll('#card-fields input').forEach(inp => inp.required = true);
+        } else {
+            cardFields.style.display = 'none';
+            document.querySelectorAll('#card-fields input').forEach(inp => inp.required = false);
+        }
+    }
+    paymentRadios.forEach(radio => radio.addEventListener('change', toggleCardFields));
+    toggleCardFields();
+
+    // ----- UPDATE SHIPPING, GST, AND TOTAL -----
+    const shippingRadios = document.querySelectorAll('input[name="shipping"]');
+    const shippingSpan = document.getElementById('shipping-cost');
+    const gstSpan = document.getElementById('gst-amount');
+    const totalSpan = document.getElementById('total-amount');
+    const subtotal = parseFloat(document.getElementById('subtotal-value').value) || 0;
+    const GST_RATE = 0.05;   // 5%
+
+    function calculateGST() {
+        return subtotal * GST_RATE;
+    }
+
+    function updateTotals() {
+        const selected = document.querySelector('input[name="shipping"]:checked');
+        const shippingCost = selected.value === 'standard' ? 50 : 100;
+        const gst = calculateGST();
+        const total = subtotal + gst + shippingCost;
+
+        shippingSpan.textContent = '₹' + shippingCost;
+        gstSpan.textContent = '₹' + gst.toFixed(2);
+        totalSpan.textContent = '₹' + total.toFixed(2);
+    }
+
+    shippingRadios.forEach(radio => radio.addEventListener('change', updateTotals));
+    updateTotals(); // initial calculation
+
+    // ----- PLACE ORDER BUTTON -----
+    const payBtn = document.getElementById('pay-btn');
+    payBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const form = document.getElementById('checkout-form');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        // If credit card selected, validate card fields (keep as before)
+        if (creditRadio.checked) {
+            const cardNum = document.querySelector('input[name="card_number"]');
+            const expiry = document.querySelector('input[name="expiry"]');
+            const cvv = document.querySelector('input[name="cvv"]');
+            if (!cardNum.value || !expiry.value || !cvv.value) {
+                alert('Please fill in all credit card details.');
+                return;
+            }
+            if (!/^\d{16}$/.test(cardNum.value.replace(/\s/g, ''))) {
+                alert('Card number must be 16 digits.');
+                return;
+            }
+            if (!/^\d{2}\/\d{2}$/.test(expiry.value)) {
+                alert('Expiry must be in MM/YY format.');
+                return;
+            }
+            if (!/^\d{3}$/.test(cvv.value)) {
+                alert('CVV must be 3 digits.');
+                return;
+            }
+        }
+
+        // Collect form data
+        const formData = {
+            first_name: document.querySelector('input[name="first_name"]').value,
+            last_name: document.querySelector('input[name="last_name"]').value,
+            email: document.querySelector('input[name="email"]')?.value || '',
+            mobile: document.querySelector('input[name="mobile"]').value,
+            address: document.querySelector('textarea[name="address"]').value,
+            city: document.querySelector('input[name="city"]').value,
+            pincode: document.querySelector('input[name="pincode"]').value,
+            shipping: document.querySelector('input[name="shipping"]:checked').value,
+        };
+
+        // 1. Call initiate-payment to create order and get Razorpay details
+        fetch("{% url 'store:initiate_payment' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+            // 2. Open Razorpay with the returned order_id
+            const options = {
+                "key": data.razorpay_key,
+                "amount": data.amount,          // already includes GST from backend
+                "currency": "INR",
+                "name": "Mani Cosmetics",
+                "order_id": data.razorpay_order_id,
+                "handler": function (response) {
+                    // 3. On success, redirect with order_id and payment_id
+                    window.location.href = `/payment-success/${data.order_id}/?payment_id=${response.razorpay_payment_id}`;
+                },
+                "theme": { "color": "#F72585" }
+            };
+            const rzp = new Razorpay(options);
+            rzp.open();
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Something went wrong. Please try again.');
+        });
+    });
+});
+</script>
+{% endblock %}

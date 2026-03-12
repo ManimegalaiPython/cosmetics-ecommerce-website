@@ -1,0 +1,357 @@
+{% extends "store/base.html" %}
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+.cart-page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ----- CART HEADER ----- */
+.cart-header {
+    display: grid;
+    grid-template-columns: 40px 1fr 120px 120px 120px 40px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 2px solid #D9D9D9;
+    font-weight: 600;
+    color: #2E2E2E;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Second column: Product – align left */
+.cart-header div:nth-child(2) {
+    text-align: left;
+}
+
+/* Quantity, Price, Total columns – centered */
+.cart-header div:nth-child(3),
+.cart-header div:nth-child(4),
+.cart-header div:nth-child(5) {
+    text-align: center;
+}
+
+/* ----- CART ITEM ROW ----- */
+.cart-item {
+    display: grid;
+    grid-template-columns: 40px 1fr 120px 120px 120px 40px;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #D9D9D9;
+}
+
+/* PRODUCT INFO */
+.product-info {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+.product-info img {
+    width: 60px;
+    background: #FFE3EC;
+    border-radius: 6px;
+    padding: 5px;
+}
+.product-info p {
+    margin: 0;
+    font-weight: 500;
+}
+.product-info small {
+    color: #9A9AA5;
+    font-size: 13px;
+}
+
+/* QUANTITY BOX */
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #F3F3F3;
+    padding: 6px 12px;
+    border-radius: 8px;
+    width: fit-content;
+    margin: 0 auto;
+}
+.qty-box a {
+    text-decoration: none;
+}
+.qty-box button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2E2E2E;
+}
+.qty-box span {
+    min-width: 20px;
+    text-align: center;
+}
+
+/* PRICE & TOTAL (centered) */
+.cart-item > div:nth-child(4),
+.cart-item > div:nth-child(5) {
+    text-align: center;
+    font-weight: 500;
+}
+
+/* REMOVE ICON */
+.remove-icon {
+    color: #B7104D;
+    text-decoration: none;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* ORDER SUMMARY */
+.summary {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    height: fit-content;
+}
+.summary h3 {
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 15px;
+}
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #2E2E2E;
+}
+.summary hr {
+    margin: 15px 0;
+    border: none;
+    border-top: 1px solid #D9D9D9;
+}
+.summary .item-count {
+    font-size: 14px;
+    color: #9A9AA5;
+    margin-bottom: 15px;
+}
+
+/* CHECKOUT BUTTON */
+.checkout-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(90deg, #FF6FAE, #FF4D94, #F72585);
+    transition: 0.3s;
+}
+.checkout-btn:hover {
+    background: #B7104D;
+}
+/* ========================== */
+/* TABLET VIEW (max-width: 992px) */
+/* ========================== */
+
+@media (max-width: 992px){
+
+    .cart-page{
+        grid-template-columns: 1fr;
+        gap:30px;
+        padding:30px 20px;
+    }
+
+    .summary{
+        max-width:500px;
+        margin:auto;
+    }
+
+}
+
+
+/* ========================== */
+/* MOBILE VIEW (max-width: 768px) */
+/* ========================== */
+
+@media (max-width:768px){
+
+    .cart-header{
+        display:none;
+    }
+
+    .cart-item{
+        grid-template-columns: 1fr;
+        gap:15px;
+        padding:18px;
+        border:1px solid #D9D9D9;
+        border-radius:10px;
+        margin-bottom:15px;
+    }
+
+    .product-info{
+        justify-content:flex-start;
+    }
+
+    .qty-box{
+        margin:0;
+    }
+
+    .cart-item > div:nth-child(4),
+    .cart-item > div:nth-child(5){
+        text-align:left;
+    }
+
+}
+
+
+/* ========================== */
+/* SMALL MOBILE (max-width: 480px) */
+/* ========================== */
+
+@media (max-width:480px){
+
+    .cart-page{
+        padding:20px 15px;
+    }
+
+    .product-info img{
+        width:50px;
+    }
+
+    .product-info p{
+        font-size:14px;
+    }
+
+    .product-info small{
+        font-size:12px;
+    }
+
+    .qty-box{
+        padding:5px 10px;
+    }
+
+    .checkout-btn{
+        padding:12px;
+        font-size:14px;
+    }
+
+}
+</style>
+
+<div class="cart-page">
+
+    <!-- LEFT SECTION: CART ITEMS -->
+    <div>
+        <h3 style="font-family: Poppins;">Your Cart</h3>
+        <p style="color: #9A9AA5; font-size: 14px;">
+            Review your selection before checkout 
+            {% if cart %} ({{ cart|length }} item{{ cart|length|pluralize }}) {% endif %}
+        </p>
+
+        {% if cart %}
+        <!-- Column Headers -->
+        <div class="cart-header">
+            <div></div>   <!-- checkbox column -->
+            <div>Product</div>
+            <div>Quantity</div>
+            <div>Price</div>
+            <div>Total</div>
+            <div></div>   <!-- remove icon column -->
+        </div>
+
+        {% for item in cart %}
+        <div class="cart-item">
+            <!-- Checkbox (optional, can be removed if not needed) -->
+            <input type="checkbox">
+
+            <!-- Product Info -->
+            <div class="product-info">
+                {% if item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                {% endif %}
+                <div>
+                    <p>{{ item.product.name }}</p>
+                    <small>
+                        Shade - 
+                        {% if item.shade %}{{ item.shade }}{% else %}Rose Blush{% endif %}
+                        <!-- Replace with actual shade/variant field from your model -->
+                    </small>
+                </div>
+            </div>
+
+            <!-- Quantity Control -->
+            <div class="qty-box">
+                <a href="{% url 'store:update_cart' item.id 'decrease' %}">
+                    <button>-</button>
+                </a>
+                <span>{{ item.quantity }}</span>
+                <a href="{% url 'store:update_cart' item.id 'increase' %}">
+                    <button>+</button>
+                </a>
+            </div>
+
+            <!-- Unit Price -->
+            <div>₹{{ item.product.price|floatformat:0 }}</div>
+
+            <!-- Line Total (price * quantity) -->
+            <div>₹{{ item.line_total|floatformat:0 }}</div>
+
+            <!-- Remove Icon -->
+            <a href="{% url 'store:remove_cart_item' item.id %}" class="remove-icon">🗑</a>
+        </div>
+        {% endfor %}
+<div style="margin-top: 20px;">
+    <a href="{% url 'store:shop' %}" style="color: #F72585; text-decoration: none; font-weight: 500;">
+        ← Continue Shopping
+    </a>
+</div>
+        {% else %}
+        <p style="text-align: center; padding: 40px 0;">Your cart is empty.</p>
+        {% endif %}
+
+        
+    </div>
+    
+
+    <!-- RIGHT SECTION: ORDER SUMMARY -->
+    {% if cart %}
+    <div class="summary">
+        <h3>Order Summary</h3>
+        <div class="item-count">{{ cart|length }} item{{ cart|pluralize }} selected</div>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹{{ subtotal|floatformat:0 }}</span>
+        </div>
+        <div class="summary-row">
+            <span>Estimated Shipping</span>
+            <span>₹{{ shipping|floatformat:0 }}</span>
+        </div>
+        <div class="summary-row">
+            <span>GST (5%)</span>
+            <span>₹{{ gst|floatformat:0 }}</span>
+        </div>
+
+        <hr>
+
+        <div class="summary-row">
+            <strong>Total</strong>
+            <strong style="color: #F72585;">₹{{ total|floatformat:0 }}</strong>
+        </div>
+
+        <a href="{% url 'store:checkout' %}">
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

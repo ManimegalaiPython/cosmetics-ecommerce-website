@@ -1,0 +1,427 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'store/css/animations.css' %}">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary1: #FF6FAE;
+      --primary2: #FF4D94;
+      --primary3: #F72585;
+      --secondary: #00A6ED;
+      --text-dark: #2E2E2E;
+      --text-light: #9A9AA5;
+      --accent1: #F3F3F3;
+      --accent2: #D9D9D9;
+      --accent3: #FFE3EC;
+      --accent4: #F3D6E2;
+      --icon: #4147D5;
+      --hover-primary: #B7104D;
+      --hover-secondary: #F8AFC2;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: #fff;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    /* HERO SECTION */
+   .hero-banner{
+  position:relative;
+  width:100%;
+  height:420px;
+  overflow:hidden;
+  border-radius:10px;
+}
+
+.hero-img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.hero-img.active{
+  opacity:1;
+}
+   .hero-card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  
+  background:rgba(184, 177, 177, 0.4);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:40px 60px;
+  text-align:center;
+  max-width:1200px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  z-index:2;
+}
+    .hero-card h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .hero-card p {
+      color: var(--text-light);
+      font-size: 15px;
+    }
+    /* ABOUT SECTION */
+    .about {
+      background: var(--accent1);
+      padding: 70px 10%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+    .about-text { flex: 1; }
+    .about-text h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    .about-text p {
+      color: var(--text-light);
+      margin-bottom: 30px;
+      max-width: 500px;
+    }
+    .about-image { flex: 1; }
+    .about-image img {
+      width: 100%;
+      max-width: 420px;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 26px;
+      margin-bottom: 40px;
+    }
+    /* CORE VALUES */
+    .values {
+      padding: 70px 10%;
+      background: #fff;
+    }
+    .values-container {
+      display: flex;
+      justify-content: center;
+      gap: 120px;
+      flex-wrap: wrap;
+    }
+    .value-card {
+      background: linear-gradient(180deg, #FF6FAE, #FF4D94, #F72585);
+      width: 260px;
+      padding: 40px 25px;
+      color: white;
+      text-align: center;
+      border-radius: 130px 130px 15px 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+    .value-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+    .value-card h3 {
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 15px;
+    }
+    .value-card p {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+    .icon {
+      width: 55px;
+      height: 55px;
+      background: white;
+      color: #F72585;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 22px;
+      margin: 0 auto 18px;
+      transition: 0.3s;
+    }
+    .value-card:hover .icon {
+      transform: rotate(12deg) scale(1.1);
+    }
+/* FOUNDER SECTION */
+.founder{
+  padding:20px 10%;
+  display:flex;
+  align-items:center;
+  gap:50px;
+}
+
+/* Founder Image */
+.founder-image{
+  width:280px;
+  flex-shrink:0;
+}
+
+.founder-image img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Founder Text */
+.founder-text{
+  width:100%;
+}
+
+.founder-text h2{
+  font-family:'Poppins',sans-serif;
+  margin-bottom:15px;
+}
+
+.founder-text p{
+  font-size:16px;
+  line-height:1.8;
+  color:black;
+  margin-bottom:12px;
+}
+    /* COMMITMENT SECTION */
+    .commitment {
+      padding: 30px 10%;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+    }
+    .commitment-box {
+      background: #f6e1ea;
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 90%;
+      border: 1px solid #f0a6bf;
+    }
+    .commitment-box h2 {
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 15px;
+    }
+    .commitment-box p {
+      color: black;
+      margin-bottom: 8px;
+    }
+    .primary-btn {
+      margin-top: 25px;
+      padding: 14px 35px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(90deg, #FF4D94, #F72585);
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      transition: 0.3s;
+      display: inline-block;
+    }
+    .primary-btn:hover {
+      background: #B7104D;
+      transform: translateY(-2px);
+    }
+   
+
+
+    /* ============================= */
+/* TABLET (max-width: 992px) */
+/* ============================= */
+
+@media (max-width:992px){
+
+  .hero-banner{
+    height:350px;
+  }
+
+  .hero-card{
+    padding:30px 40px;
+    max-width:90%;
+  }
+
+  .hero-card h1{
+    font-size:26px;
+  }
+
+  .about{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .about-image img{
+    max-width:350px;
+  }
+
+  .values-container{
+    gap:40px;
+  }
+
+  .founder{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .founder-image{
+    width:240px;
+  }
+
+}
+
+
+/* ============================= */
+/* MOBILE (max-width: 600px) */
+/* ============================= */
+
+@media (max-width:600px){
+
+  .hero-banner{
+    height:280px;
+  }
+
+  .hero-card{
+    padding:20px;
+    border-radius:14px;
+  }
+
+  .hero-card h1{
+    font-size:22px;
+  }
+
+  .hero-card p{
+    font-size:14px;
+  }
+
+  .about{
+    padding:50px 6%;
+  }
+
+  .about-text h2{
+    font-size:22px;
+  }
+
+  .values{
+    padding:50px 6%;
+  }
+
+  .value-card{
+    width:100%;
+    max-width:260px;
+  }
+
+  .values-container{
+    gap:30px;
+  }
+
+  .founder{
+    padding:40px 6%;
+  }
+
+  .founder-image img{
+    height:260px;
+  }
+
+  .founder-text p{
+    font-size:15px;
+  }
+
+  .commitment{
+    padding:40px 6%;
+  }
+
+  .commitment-box{
+    padding:25px 15px;
+  }
+
+  .primary-btn{
+    padding:12px 25px;
+    font-size:14px;
+  }
+
+}
+  </style>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-banner">
+
+    {% if hero_images %}
+      <img src="{{ hero_images.0.image.url }}" class="hero-img active">
+    {% endif %}
+
+    <div class="hero-card">
+      <h1>The Art of Radiant Skin</h1>
+      <p>The legacy of timeless beauty and scientific precision, crafted for the modern connoisseur</p>
+    </div>
+
+  </div>
+</section>
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="about-text">
+      <h2>Our Story</h2>
+      <p>At Glowify, beauty is more than makeup — it’s confidence, self-expression, and self-love. We create high-quality, skin-friendly cosmetics designed to enhance your natural glow. Every product is crafted with care, combining modern beauty trends with premium ingredients to deliver long-lasting results.</p>
+      <h2>Our Mission</h2>
+      <p>To make beauty accessible, empowering, and effortless for everyone. From bold lip shades to everyday essentials, our collections are designed to suit every skin tone and style.</p>
+    </div>
+    <div class="about-image">
+<img src="{% static 'store/images/ourstory.png' %}" alt="Beauty Models">    </div>
+  </section>
+  <!-- CORE VALUES -->
+  <section class="values">
+    <h2 class="section-title">Our Core Values</h2>
+    <div class="values-container">
+      <div class="value-card">
+        <div class="icon">👑</div>
+        <h3>Premium Quality</h3>
+        <p>We create high-performance beauty products with carefully selected, skin-loving ingredients.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">💗</div>
+        <h3>Empowered Confidence</h3>
+        <p>Our mission is to inspire confidence and celebrate individuality through every shade.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🌿</div>
+        <h3>Ethical Beauty</h3>
+        <p>Cruelty-free, responsible, and committed to sustainable practices.</p>
+      </div>
+    </div>
+  </section>
+  <!-- FOUNDER -->
+  <section class="founder">
+    <div class="founder-image">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330" alt="Founder">
+    </div>
+    <div class="founder-text">
+      <h2>Meet the Founder</h2>
+      <p>Behind every shade, there is a story. Elena started this brand with a simple vision — to create beauty products that combine luxury, performance, and confidence.</p>
+      <p>With a passion for skincare and makeup innovation, she believed that every woman deserves products that enhance natural beauty without compromise.</p>
+      <p>What began as a dream soon became a mission: To design high-quality, cruelty-free cosmetics that empower individuals to express themselves fearlessly.</p>
+      <p>Her dedication to excellence, detail, and modern beauty trends continues to shape every product we create.</p>
+    </div>
+  </section>
+  <!-- COMMITMENT SECTION -->
+  <section class="commitment">
+    <div class="commitment-box">
+      <h2>Our Unwavering Commitment</h2>
+      <p>At our core, we are dedicated to delivering beauty without compromise.</p>
+      <p>We are committed to creating high-quality, skin-friendly products that combine innovation, safety, and performance.</p>
+      <p>Every formula is thoughtfully developed to ensure comfort, long-lasting wear, and visible results.</p>
+      <a href="#" class="primary-btn">View sustainability Report</a>
+    </div>
+  </section>
+
+{% endblock %}

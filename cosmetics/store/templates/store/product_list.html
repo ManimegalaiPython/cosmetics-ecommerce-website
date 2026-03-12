@@ -1,0 +1,50 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="container">
+    <aside class="sidebar">
+        <h3>Categories</h3>
+        <ul>
+            {% for cat in categories %}
+            <li><a href="{% url 'store:product_list_by_category' cat.slug %}" {% if category == cat %}class="active"{% endif %}>{{ cat.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <main class="product-listing">
+        <h2>{% if category %}{{ category.name }}{% else %}All Products{% endif %}</h2>
+        <div class="product-grid">
+            {% for product in page_obj %}
+            <div class="product-card">
+                <a href="{{ product.get_absolute_url }}">
+                    <img src="{{ product.main_image.url|default:'{% static 'store/images/placeholder.jpg' %}' }}" alt="{{ product.name }}">
+                </a>
+                <h4>{{ product.name }}</h4>
+                <p class="price">₹{{ product.price }}</p>
+                <div class="reviews">⭐️ ({{ product.review_count|default:0 }})</div>
+                <form action="{% url 'store:cart_add' product.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-secondary">Add to cart</button>
+                </form>
+            </div>
+            {% empty %}
+            <p>No products found.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </div>
+    </main>
+</div>
+{% endblock %}

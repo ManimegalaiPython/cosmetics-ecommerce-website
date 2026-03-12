@@ -1,0 +1,174 @@
+/* Hover effects */
+.nav-menu a, .footer-section ul li a {
+    transition: color 0.3s ease;
+}
+
+/* Fade-in on scroll (AOS will handle) */
+[data-aos] {
+    opacity: 0;
+    transition-property: opacity, transform;
+}
+
+[data-aos].aos-animate {
+    opacity: 1;
+}
+
+/* Search bar focus animation */
+.nav-search input:focus {
+    box-shadow: 0 0 5px var(--secondary);
+    border-color: var(--secondary);
+}
+
+/* Button hover already in style.css */
+/* store/static/store/css/animations.css */
+
+/* Luxury image swipe animations */
+@keyframes swap1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(120px, 80px); }
+}
+
+@keyframes swap2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-120px, -80px); }
+}
+
+.img1 {
+  animation: swap1 6s ease-in-out infinite;
+}
+
+.img2 {
+  animation: swap2 6s ease-in-out infinite;
+}
+
+
+/* ---------- INGREDIENT SCROLL (right to left) ---------- */
+.ingredient-scroll {
+  overflow: hidden;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.ingredient-track {
+  display: flex;
+  gap: 40px;
+  width: fit-content;
+  animation: scrollRightToLeft 20s linear infinite;
+}
+
+@keyframes scrollRightToLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Move left by exactly half the total width (two sets of cards) */
+    transform: translateX(calc(-50% - 20px)); /* accounts for half of gap */
+  }
+}
+
+/* Ensure cards stay in a row and keep consistent width */
+.ingredient-card {
+  flex: 0 0 auto;
+  width: 300px; /* adjust to match your design */
+}
+
+/* Optional: Pause on hover */
+.ingredient-track:hover {
+  animation-play-state: paused;
+}
+
+
+
+/* ---------- CATEGORY IMAGE 3D FLIP ON HOVER ---------- */
+.category-card {
+  perspective: 1000px; /* adds depth for 3D effect */
+}
+
+.category-card:hover img {
+  animation: flip3D 0.8s ease-in-out;
+}
+
+@keyframes flip3D {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(180deg); } /* front becomes hidden */
+  100% { transform: rotateY(360deg); }
+}
+
+
+
+/* ---------- CORE VALUES ICON ANIMATIONS ---------- */
+
+/* Crown icon – gentle continuous pulse (optional) */
+.value-card:nth-child(1) .icon {
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+/* Heart icon – continuous heartbeat + burst on hover */
+.value-card:nth-child(2) .icon {
+  position: relative;
+  z-index: 1;
+  animation: heartbeat 1.5s ease-in-out infinite; /* always beating */
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.2); }
+  50% { transform: scale(1.1); }
+  70% { transform: scale(1.15); }
+}
+
+/* Burst effect on hover (little hearts fly out) */
+.value-card:nth-child(2) .icon::before,
+.value-card:nth-child(2) .icon::after {
+  content: "❤️";
+  position: absolute;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: none;
+}
+
+.value-card:nth-child(2):hover .icon::before,
+.value-card:nth-child(2):hover .icon::after {
+  animation: burstHearts 0.6s ease-out forwards;
+}
+
+@keyframes burstHearts {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.5) translate(var(--x, 30px), var(--y, -30px));
+  }
+}
+
+.value-card:nth-child(2):hover .icon::before {
+  --x: -35px;  /* left-up direction */
+  --y: -40px;
+}
+
+.value-card:nth-child(2):hover .icon::after {
+  --x: 35px;   /* right-down direction */
+  --y: 40px;
+}
+
+/* Leaf icon – continuous left-right sway */
+.value-card:nth-child(3) .icon {
+  animation: sway 2s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+
+/* Gentle pulse for crown */
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}

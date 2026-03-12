@@ -1,0 +1,670 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* PAGE LAYOUT */
+
+.page{
+display:grid;
+grid-template-columns:280px 1fr;
+gap:30px;
+padding:20px;
+margin-bottom: 20px;
+}
+
+/* SIDEBAR */
+.sidebar{
+background:white;
+border-radius:14px;
+padding:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+width:260px;
+}
+
+.filter-title-main{
+font-family:Poppins;
+margin-bottom:15px;
+}
+
+.filter-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.dropdown-header{
+font-weight:600;
+padding:12px 5px;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+border-top:1px solid #D9D9D9;
+}
+
+.dropdown-content td{
+padding:10px 5px;
+}
+
+.dropdown-content{
+display:none;
+}
+
+.dropdown-content label{
+display:block;
+font-size:14px;
+margin-bottom:6px;
+color:#9A9AA5;
+cursor:pointer;
+}
+
+.dropdown-header:hover{
+color:#F72585;
+}
+
+/* PRODUCT AREA */
+
+.products-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:16px;
+padding:18px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+position:relative;
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:contain;
+margin-bottom:12px;
+}
+
+.card h4{
+font-family:Poppins;
+font-size:16px;
+margin-bottom:4px;
+}
+
+.card p{
+font-size:14px;
+color:#9A9AA5;
+margin-bottom:6px;
+}
+
+.rating{font-size:13px;margin-bottom:8px;}
+
+.price{font-weight:600;margin-bottom:10px;}
+
+.add-btn{
+width:50%;
+border:none;
+padding:10px;
+border-radius:8px;
+background:linear-gradient(90deg,#FF6FAE,#FF4D94,#F72585);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.wishlist{
+position:absolute;
+bottom:20px;
+right:20px;
+width:34px;
+height:34px;
+border-radius:50%;
+border:1px solid #D9D9D9;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+.wishlist i, .circle-icon.heart i {
+    color: #F72585; /* or any pink shade */
+}
+
+
+/* Card zoom effect */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(237, 107, 198, 0.1);
+}
+
+/* For smaller screens, reduce the zoom a bit */
+@media (max-width: 768px) {
+    .card:hover {
+        transform: scale(1.01);
+    }
+}
+/* VIEW ALL */
+
+.view-all{
+margin-top:20px;
+display:flex;
+justify-content:flex-end;
+}
+
+.view-all button{
+padding:10px 20px;
+border:1px solid #F72585;
+border-radius:8px;
+background:white;
+cursor:pointer;
+}
+
+.view-all button:hover{
+background:#FFE3EC;
+}
+/* Container */
+  .beauty-circle {
+    background: linear-gradient(180deg, #fba6c7 0%, #ff1093 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+
+
+  .beauty-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  /* Image */
+  /* Image */
+.beauty-image img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  /* Flip the face to the right */
+  transform: scaleX(-1); /* flips horizontally */
+  /* Optional: slightly rotate for perspective */
+  /* transform: scaleX(-1) rotateY(10deg); */
+}
+
+  /* Content */
+  .beauty-content {
+    color: #fff;
+    flex: 1;
+    min-width: 300px;
+    padding-right: 50px;
+  }
+
+  .beauty-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .beauty-content p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  /* Form */
+  .beauty-content form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .beauty-content input[type="email"] {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+  }
+
+  .beauty-content button {
+    padding: 12px 25px;
+    background: #fff;
+    color: #ff1093;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .beauty-content button:hover {
+    background: #ffe6f0;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .beauty-container {
+      flex-direction: column;
+      text-align: center;
+    }
+    .beauty-content {
+      padding-left: 0;
+      margin-top: 20px;
+    }
+    .beauty-content form {
+      justify-content: center;
+    }
+    .beauty-image img {
+      max-width: 300px;
+    }
+  }
+
+
+  /* ======================= */
+/* TABLET (max-width:1024px) */
+/* ======================= */
+
+@media (max-width:1024px){
+
+.page{
+grid-template-columns:220px 1fr;
+gap:20px;
+}
+
+.sidebar{
+width:100%;
+padding:18px;
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.card img{
+height:170px;
+}
+
+}
+
+
+/* ======================= */
+/* MOBILE (max-width:768px) */
+/* ======================= */
+
+@media (max-width:768px){
+
+.page{
+grid-template-columns:1fr;
+}
+
+.sidebar{
+width:100%;
+margin-bottom:20px;
+}
+
+.products-header{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+.add-btn{
+width:100%;
+}
+
+.wishlist{
+bottom:15px;
+right:15px;
+}
+
+}
+
+
+/* ======================= */
+/* SMALL MOBILE (max-width:480px) */
+/* ======================= */
+
+@media (max-width:480px){
+
+.page{
+padding:15px;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.card{
+padding:15px;
+}
+
+.card img{
+height:150px;
+}
+
+.card h4{
+font-size:15px;
+}
+
+.card p{
+font-size:13px;
+}
+
+.price{
+font-size:14px;
+}
+
+.add-btn{
+padding:9px;
+font-size:14px;
+}
+
+/* Beauty Circle */
+
+.beauty-circle{
+margin:30px 15px;
+}
+
+.beauty-content h2{
+font-size:1.6rem;
+}
+
+.beauty-content p{
+font-size:0.9rem;
+}
+
+.beauty-content form{
+flex-direction:column;
+}
+
+.beauty-content button{
+width:100%;
+}
+
+}
+</style>
+
+</style>
+
+
+<div class="page">
+
+<!-- SIDEBAR CATEGORY FILTER -->
+
+<div class="sidebar">
+
+<h3 class="filter-title-main">
+<i class="fa-solid fa-sliders"></i> Filter
+</h3>
+
+<table class="filter-table">
+
+<tr>
+<td class="dropdown-header">Brand <i class="fa-solid fa-angle-down"></i></td>
+</tr>
+
+<tr class="dropdown-content">
+<td>
+
+<label><input type="checkbox"> Glowify</label>
+<label><input type="checkbox"> LuxeAura</label>
+<label><input type="checkbox"> Velveté</label>
+<label><input type="checkbox"> Elan Beauty</label>
+<label><input type="checkbox"> AuraLips</label>
+
+</td>
+</tr>
+
+
+<tr>
+<td class="dropdown-header">Color <i class="fa-solid fa-angle-down"></i></td>
+</tr>
+
+<tr class="dropdown-content">
+<td>
+
+<label><input type="checkbox"> Classic Red</label>
+<label><input type="checkbox"> Cherry Red</label>
+<label><input type="checkbox"> Wine Red</label>
+<label><input type="checkbox"> Baby Pink</label>
+<label><input type="checkbox"> Rose Pink</label>
+
+</td>
+</tr>
+
+
+<tr>
+<td class="dropdown-header">Discount <i class="fa-solid fa-angle-down"></i></td>
+</tr>
+
+<tr class="dropdown-content">
+<td>
+
+<label><input type="checkbox"> 10-20%</label>
+<label><input type="checkbox"> 20-50%</label>
+<label><input type="checkbox"> 50% & Above</label>
+<label><input type="checkbox"> Buy 1 Get 1</label>
+
+</td>
+</tr>
+
+
+<tr>
+<td class="dropdown-header">Price <i class="fa-solid fa-angle-down"></i></td>
+</tr>
+
+<tr class="dropdown-content">
+<td>
+
+<label><input type="checkbox"> ₹0 – ₹499</label>
+<label><input type="checkbox"> ₹500 – ₹799</label>
+<label><input type="checkbox"> ₹800 – ₹1,099</label>
+<label><input type="checkbox"> ₹1,100 & Above</label>
+
+</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- PRODUCTS -->
+
+<div class="products-area">
+
+<div class="products-header">
+
+<h2>Products</h2>
+
+<select class="sort-btn" id="sortSelect">
+<option value="">Sort By</option>
+<option value="low">Price Low to High</option>
+<option value="high">Price High to Low</option>
+</select>
+
+</div>
+
+
+<div class="grid" id="productGrid">
+
+{% for product in products|slice:":6" %}
+<div class="card"
+data-price="{{ product.price }}">
+
+<img src="{{ product.image.url }}">
+
+<h4>{{ product.name }}</h4>
+
+<p>{{ product.description|truncatewords:5 }}</p>
+
+<div class="rating">⭐ 4.7</div>
+
+<div class="price">₹{{ product.price }}</div>
+
+
+<form method="POST" action="{% url 'store:product_detail' product.id %}">
+{% csrf_token %}
+<button class="add-btn">Add to cart</button>
+</form>
+
+
+<form method="POST" 
+      action="{% url 'store:add_to_wishlist' product.id %}" 
+      class="wishlist-form" 
+      data-product-id="{{ product.id }}">
+    {% csrf_token %}
+    <div class="wishlist">
+        <i class="fa-regular fa-heart"></i>
+    </div>
+</form>
+
+</div>
+
+{% endfor %}
+
+</div>
+<div class="view-all">
+<button>View All</button>
+</div>
+</div>
+
+</div>
+
+<!-- Beauty Circle Section -->
+<section class="beauty-circle">
+  <div class="beauty-container">
+    <div class="beauty-image">
+      <img src="{% static 'store/images/beautycream.png' %}" alt="Beauty Circle">
+    </div>
+    <div class="beauty-content">
+      <h2>Join our Beauty Circle</h2>
+      <p>Be the first to know about new arrivals, exclusive discounts, and special flash sales.</p>
+      <form action="{% url 'store:offers' %}" method="post">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Enter You Email" required>
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+
+    const headers = document.querySelectorAll(".dropdown-header");
+
+headers.forEach((header)=>{
+
+header.addEventListener("click",()=>{
+
+let content = header.parentElement.nextElementSibling;
+
+if(content.style.display==="table-row"){
+
+content.style.display="none";
+
+}else{
+
+content.style.display="table-row";
+
+}
+
+});
+
+});
+
+/* SORT PRODUCTS */
+
+document.getElementById("sortSelect").addEventListener("change",function(){
+
+let grid=document.getElementById("productGrid")
+let cards=[...grid.children]
+
+if(this.value==="low") cards.sort((a,b)=>a.dataset.price-b.dataset.price)
+if(this.value==="high") cards.sort((a,b)=>b.dataset.price-a.dataset.price)
+
+cards.forEach(card=>grid.appendChild(card))
+
+})
+
+
+//wishlist
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.wishlist').forEach(div => {
+        div.addEventListener('click', function(e) {
+            e.preventDefault();
+            const form = this.closest('.wishlist-form');
+            if (!form) return;
+
+            const url = form.action;
+            const productId = form.dataset.productId;
+            const csrftoken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrftoken,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ product_id: productId })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.text().then(text => {
+                        if (response.status === 403 || text.includes('login')) {
+                            throw new Error('Please log in to manage wishlist.');
+                        }
+                        throw new Error('Server error');
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    const icon = this.querySelector('i');
+                    if (data.added) {
+                        icon.classList.remove('fa-regular');
+                        icon.classList.add('fa-solid');
+                    } else {
+                        icon.classList.remove('fa-solid');
+                        icon.classList.add('fa-regular');
+                    }
+                    // Update navbar count if you have one
+                    const badge = document.getElementById('wishlist-count');
+                    if (badge) badge.textContent = data.wishlist_count;
+                }
+            })
+            .catch(error => {
+                alert(error.message);
+                if (error.message.includes('log in')) {
+                    window.location.href = '/accounts/login/'; // adjust
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

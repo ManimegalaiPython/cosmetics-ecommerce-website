@@ -1,0 +1,1238 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'store/css/animations.css' %}">
+<style>
+  /* ---------------- HERO SECTION ---------------- */
+  .hero {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    max-width: 1350px;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: 0.5s;
+  }
+
+  .hero-img.active {
+    opacity: 1;
+  }
+
+  .hero-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: #ff4d8d;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 5;
+    text-decoration: none;
+  }
+
+  .hero-btn:hover {
+    background: #e6005c;
+    transform: scale(1.05);
+  }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .arrow.left {
+    left: 10px;
+  }
+
+  .arrow.right {
+    right: 10px;
+  }
+
+  /* ---------------- LUXURY SECTION ---------------- */
+  .luxury {
+    text-align: center;
+    margin: 60px auto;
+    max-width: 1100px;
+  }
+
+  .luxury-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 30px;
+  }
+
+  .luxury-images {
+    position: relative;
+  }
+
+  .img1,
+  .img2 {
+    width: 350px;
+    border-radius: 15px;
+  }
+
+  .img2 {
+    position: absolute;
+    left: 120px;
+    top: 80px;
+  }
+
+  .luxury-text {
+    max-width: 450px;
+    text-align: left;
+    color: #555;
+    margin-left: auto;
+  }
+
+  /* ---------------- INGREDIENTS ---------------- */
+ .ingredients {
+  text-align: center;
+  margin: 120px auto 70px;
+  max-width: 1500px;
+}
+
+.ingredient-grid {
+  display: flex;        /* or grid – change this */
+  grid-template-rows: repeat(2, 1fr);
+  gap: 40px;
+  margin-top: 30px;
+}
+  .ingredient-card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .ingredient-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .ingredient-info {
+    padding: 15px;
+    background: #f5f5f5;
+  }
+
+  /* ---------------- FEATURED PRODUCTS ---------------- */
+  .featured {
+    text-align: center;
+    margin: 70px auto;
+    max-width: 1100px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+  }
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 2px #F72585, 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+  .product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+  }
+
+  .price {
+    font-weight: 600;
+    margin: 8px 0;
+  }
+
+  .product-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .cart-btn {
+    background: #F72585;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+.wishlist {
+    border: 2px solid rgb(58, 57, 57);        /* pink circle border */
+    background: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.wishlist i {
+    color: #F72585;                    /* filled pink heart */
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+/* Optional: subtle hover effect */
+.wishlist:hover {
+    background: #FFE3EC;               /* light pink background */
+    border-color: #B7104D;              /* darker pink border on hover */
+}
+
+.wishlist.active,
+.wishlist.active:hover {
+    background: #F72585;
+    border-color: #F72585;
+}
+.wishlist.active i,
+.wishlist.active:hover i {
+    color: white;
+}
+  /* ---------------- CATEGORIES ---------------- */
+.categories {
+    text-align: center;
+    margin: 70px auto;
+    max-width: 1100px; /* adjust as needed */
+    position: relative;
+}
+
+.category-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.category-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 30px;
+    padding: 10px 0;
+    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    width: 100%;
+}
+
+.category-grid::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+.category-card {
+    flex: 0 0 auto;
+    width: 220px;           /* fixed smaller width */
+    background: white;
+    border-radius: 12px;
+    padding: 15px;           /* reduced padding */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card img {
+    width: 100%;
+    max-width: 200px;        /* smaller image */
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 8px;      /* slightly reduced */
+    transition: transform 0.4s ease;
+}
+.category-card h3 {
+    font-size: 1.1rem;
+    margin: 8px 0 4px;
+}
+
+/* .category-card:hover img {
+    transform: rotate(5deg) scale(1.05);
+} */
+
+.shop-btn.small {
+    padding: 8px 18px;
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: white;
+    background: #F72585;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.shop-btn.small:hover {
+    background: #B7104D;
+}
+
+/* Carousel arrows */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: 2px solid #F72585;
+    color: #F72585;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.3s;
+}
+
+.carousel-arrow:hover {
+    background: #F72585;
+    color: white;
+}
+
+.carousel-arrow.left {
+    left: -22px; /* half of width */
+}
+
+.carousel-arrow.right {
+    right: -22px;
+}
+  /* ---------------- WHY GLOWIFY ---------------- */
+.why {
+    max-width: 800px;
+    margin: 70px auto;
+    text-align: center;
+}
+
+.why-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 40px;
+    gap: 40px;
+}
+
+/* Left side wrapper for rotating background */
+.why-image-wrapper {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rotating-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #FFE3EC;
+    animation: rotate 8s linear infinite;
+    z-index: 1;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.why-img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    background: white;
+}
+
+/* Right side features */
+.why-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 350px;
+}
+
+.why-item {
+    background: #FFE3EC;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: 500;
+    color: #2E2E2E;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+    opacity: 0; /* hidden by default, will be controlled by JS */
+    transition: opacity 0.5s ease;
+}
+
+.why-item span {
+    color: #F72585;
+    font-weight: 700;
+    margin-right: 15px;
+}
+  /* ---------------- TESTIMONIAL ---------------- */
+  .testimonials {
+    max-width: 900px;
+    margin: 60px auto;
+    text-align: center;
+    position: relative;
+}
+
+.testimonial-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.testimonial-wrapper {
+    overflow: hidden;
+    width: 100%;
+    max-width: 600px; /* adjust as needed */
+    margin: 0 40px;
+}
+
+.testimonial-box {
+    display: none; /* hide all by default */
+    background: white;
+    border: 1px solid #FFE3EC;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.testimonial-box.active {
+    display: block; /* show the active testimonial */
+}
+
+.testimonial-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    object-fit: cover;
+}
+
+.stars {
+    color: #f6b500;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.testimonial-text {
+    color: #9A9AA5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.testimonial-name {
+    font-weight: 600;
+    color: #2E2E2E;
+}
+
+/* Carousel arrows */
+.testimonial-arrow {
+    background: white;
+    border: 2px solid #F72585;
+    color: #F72585;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.3s;
+}
+
+.testimonial-arrow:hover {
+    background: #F72585;
+    color: white;
+}
+
+.testimonial-arrow.left {
+    left: 0;
+}
+
+.testimonial-arrow.right {
+    right: 0;
+}
+
+
+.newsletter {
+    background: white;
+    padding: 60px 20px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    border-top: 1px solid #D9D9D9;   /* subtle separator line */
+    /* optional bottom border: border-bottom: 1px solid #D9D9D9; */
+}
+
+.newsletter-container {
+    max-width: 900px;
+    margin: 0 auto;
+    border: 2px solid #4e4c4d;  /* example pink border */
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.newsletter h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2E2E2E;
+    margin-bottom: 15px;
+}
+
+.newsletter-text {
+    color: #9A9AA5;
+    font-size: 1rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.newsletter-form input {
+    flex: 1 1 250px;
+    padding: 14px 20px;
+    border: 1px solid #D9D9D9;
+    border-radius: 30px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: 'Inter', sans-serif;
+}
+
+.newsletter-form input:focus {
+    border-color: #F72585;
+}
+
+.newsletter-form button {
+    background: linear-gradient(90deg, #FF6FAE, #FF4D94, #F72585);
+    border: none;
+    border-radius: 30px;
+    padding: 14px 32px;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.newsletter-form button:hover {
+    background: #B7104D;
+}
+
+
+.flash-sale {
+    background: linear-gradient(135deg, #FF6FAE, #FF4D94, #F72585);
+    padding: 20px 20px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.flash-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.flash-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.flash-text {
+    flex: 1 1 200px;
+    text-align: center;        /* text remains centered within its column */
+}
+
+.flash-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.flash-off {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.percent {
+    font-family: 'Poppins', sans-serif;
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.off-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.flash-quote {
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 30px;
+    opacity: 0.95;
+}
+
+.flash-btn {
+    display: inline-block;
+    background: white;
+    color: #F72585;
+    padding: 14px 40px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.flash-btn:hover {
+    background: #f8f8f8;
+    transform: scale(1.05);
+    color: #B7104D;
+}
+
+.flash-image {
+    flex: 1 1 20px;
+    text-align: center;
+}
+
+.flash-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;      /* optional soft corners */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ========================= */
+/* TABLET (max-width:1024px) */
+/* ========================= */
+
+@media (max-width:1024px){
+
+.hero-banner{
+    height:380px;
+}
+
+.luxury-container{
+    flex-direction:column;
+    text-align:center;
+}
+
+.luxury-text{
+    text-align:center;
+    margin-left:0;
+}
+
+.img2{
+    left:80px;
+    top:60px;
+}
+
+.product-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.why-container{
+    flex-direction:column;
+}
+
+.why-features{
+    width:100%;
+    max-width:400px;
+}
+
+.flash-content{
+    flex-direction:column;
+}
+
+.flash-title{
+    font-size:2rem;
+}
+
+.percent{
+    font-size:4rem;
+}
+
+}
+
+/* ========================= */
+/* MOBILE (max-width:768px) */
+/* ========================= */
+
+@media (max-width:768px){
+
+.hero-banner{
+    height:320px;
+}
+
+.hero-btn{
+    padding:10px 22px;
+    font-size:14px;
+}
+
+.arrow{
+    width:35px;
+    height:35px;
+    font-size:22px;
+}
+
+.luxury{
+    margin:40px auto;
+}
+
+.img1,.img2{
+    width:260px;
+}
+
+.img2{
+    left:50px;
+    top:50px;
+}
+
+.ingredient-grid{
+    flex-direction:column;
+}
+
+.product-grid{
+    grid-template-columns:1fr;
+}
+
+.category-card{
+    width:180px;
+}
+
+.why-image-wrapper{
+    width:260px;
+    height:260px;
+}
+
+.why-img{
+    width:220px;
+    height:220px;
+}
+
+.percent{
+    font-size:3.5rem;
+}
+
+.off-text{
+    font-size:1.5rem;
+}
+
+.flash-quote{
+    font-size:1.2rem;
+}
+
+}
+
+/* ========================= */
+/* SMALL MOBILE (max-width:480px) */
+/* ========================= */
+
+@media (max-width:480px){
+
+.hero-banner{
+    height:250px;
+}
+
+.hero-btn{
+    bottom:15px;
+    right:15px;
+    font-size:12px;
+}
+
+.img1,.img2{
+    width:200px;
+}
+
+.img2{
+    left:30px;
+    top:40px;
+}
+
+.category-card{
+    width:150px;
+}
+
+.carousel-arrow{
+    width:36px;
+    height:36px;
+    font-size:22px;
+}
+
+.testimonial-wrapper{
+    margin:0 10px;
+}
+
+.percent{
+    font-size:3rem;
+}
+
+.flash-btn{
+    padding:10px 28px;
+    font-size:1rem;
+}
+
+.newsletter h2{
+    font-size:1.6rem;
+}
+
+.newsletter-text{
+    font-size:0.9rem;
+}
+
+}
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero-container">
+  <div class="hero">
+    <div class="hero-banner">
+      {% for hero in hero_images %}
+      <img src="{{ hero.image.url }}" class="hero-img slide {% if forloop.first %}active{% endif %}">
+      {% endfor %}
+
+      <a href="{% url 'store:shop' %}" class="hero-btn">Shop Now</a>
+      <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+      <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<!-- LUXURY SECTION -->
+<section class="luxury">
+  <div class="container">
+    <h2>Where Luxury Meets Skin Science</h2>
+    <div class="luxury-container">
+      <div class="luxury-images">
+        {% for t in testimonials %}
+    {% if t.customer_name == "glowifying1" %}
+        <img src="{{ t.image.url }}" class="img1">
+    {% endif %}
+
+    {% if t.customer_name == "glowifying2" %}
+        <img src="{{ t.image.url }}" class="img2">
+    {% endif %}
+{% endfor %}
+      </div>
+      <div class="luxury-text">
+        <p>
+          At Glowify, we believe oily skin deserves premium care.
+          Our dermatologist-tested formula blends advanced ingredients
+          with elegant skincare innovation — giving you confidence
+          without compromise.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<!-- INGREDIENTS -->
+<section class="ingredients">
+  <div class="container">
+    <h2>Powered by Performance Ingredients</h2>
+    <div class="ingredient-scroll">
+      <div class="ingredient-track">
+        <!-- First set of cards -->
+        {% for ingredient in ingredients %}
+        <div class="ingredient-card">
+          <img src="{{ ingredient.image.url }}">
+          <div class="ingredient-info">
+            <h3>{{ ingredient.title }}</h3>
+            <p>{{ ingredient.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+        <!-- Duplicate set for seamless loop -->
+        {% for ingredient in ingredients %}
+        <div class="ingredient-card">
+          <img src="{{ ingredient.image.url }}">
+          <div class="ingredient-info">
+            <h3>{{ ingredient.title }}</h3>
+            <p>{{ ingredient.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured">
+  <div class="container">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+      {% for product in featured_products %}
+      <div class="product-card">
+        <img src="{{ product.image.url }}">
+        <h3>{{ product.name }}</h3>
+        <p class="desc">{{ product.description }}</p>
+        <p class="rating">⭐ 4.7 (168 Reviews)</p>
+        <p class="price">Price: ₹{{ product.price }}</p>
+
+        <div class="product-actions">
+          <form method="POST" action="{% url 'store:product_detail' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="cart-btn">Add to cart</button>
+          </form>
+
+         <form method="POST" action="{% url 'store:add_to_wishlist' product.id %}" class="wishlist-form">
+    {% csrf_token %}
+    <button type="submit" class="wishlist">
+        <i class="fa fa-heart"></i>
+    </button>
+</form>
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="container">
+    <h2>Top Categories</h2>
+    <div class="category-carousel">
+      <button class="carousel-arrow left" id="catPrev">‹</button>
+      <div class="category-grid" id="categoryGrid">
+        {% for category in categories %}
+        <div class="category-card">
+          <img src="{{ category.image.url }}" alt="{{ category.name }}">
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.description }}</p>
+          <a href="{% url 'store:shop' %}?category={{ category.slug }}" class="shop-btn small">Shop Now</a>
+        </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-arrow right" id="catNext">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY GLOWIFY -->
+<section class="why">
+  <h2>Why Glowify</h2>
+  <div class="why-container">
+    <!-- Left side: image with rotating background -->
+    <div class="why-image-wrapper">
+      <div class="rotating-bg"></div>
+{% for t in testimonials %}
+    {% if t.customer_name == "glowifying" %}
+        <img src="{{ t.image.url }}" alt="Why Glowify" class="why-img">
+    {% endif %}
+{% endfor %}    </div>
+
+    <!-- Right side: sequential features -->
+    <div class="why-features">
+      <div class="why-item" style="animation-delay: 0s;">01 Clean Beauty Promise</div>
+      <div class="why-item" style="animation-delay: 2s;">02 Proven Results</div>
+      <div class="why-item" style="animation-delay: 4s;">03 Expert Formulated</div>
+      <div class="why-item" style="animation-delay: 6s;">04 Sustainable Beauty</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2>Happy Customers</h2>
+  <div class="testimonial-carousel">
+    <button class="testimonial-arrow left" id="testPrev">‹</button>
+    <div class="testimonial-wrapper" id="testWrapper">
+      <div class="testimonial-box active">
+        <img src="{% static 'store/images/customer.webp' %}" class="testimonial-avatar">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "I have very oily, acne-prone skin and Glowify changed everything.
+          It feels lightweight and absorbs instantly."
+        </p>
+        <div class="testimonial-name">– Ananya R., Bangalore</div>
+      </div>
+
+      <div class="testimonial-box">
+        <img src="{% static 'store/images/customer1.jpg' %}" class="testimonial-avatar">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Finally a brand that understands combination skin! My makeup stays fresh all day."
+        </p>
+        <div class="testimonial-name">– Priya K., Mumbai</div>
+      </div>
+
+      <!-- Add more testimonial-box elements as needed -->
+    </div>
+    <button class="testimonial-arrow right" id="testNext">›</button>
+  </div>
+</section>
+
+
+<section class="newsletter">
+  <div class="newsletter-container">
+    <h2>Join The Inner Circle</h2>
+    <p class="newsletter-text">
+      Sign up to receive early access to new launches, exclusive offers and skincare tips.
+    </p>
+    <form class="newsletter-form">
+      <input type="email" placeholder="Enter You Email" required>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</section>
+
+
+<section class="flash-sale">
+  <div class="flash-container">
+    <div class="flash-content">
+      
+      <div class="flash-text">
+        <h2 class="flash-title">Flash Sale</h2>
+        <div class="flash-off">
+          <span class="percent">50%</span>
+          <span class="off-text">Off</span>
+        </div>
+        <p class="flash-quote">“Glow Confidently every Day”</p>
+        <a href="{% url 'store:shop' %}" class="flash-btn">Shop Now</a>
+      </div>
+
+      <div class="flash-image">
+        {% for t in testimonials %}
+            {% if t.customer_name == "sale1" %}
+                <img src="{{ t.image.url }}" alt="Flash Sale Product">
+            {% endif %}
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HERO SLIDER JS -->
+<script>
+  let slides = document.querySelectorAll('.hero-img.slide');
+  let current = 0;
+  function showSlide(index) {
+    slides.forEach((slide, i) => { slide.classList.toggle('active', i === index) });
+    current = index;
+  }
+  function nextSlide() { showSlide(current + 1 >= slides.length ? 0 : current + 1); }
+  function prevSlide() { showSlide(current - 1 < 0 ? slides.length - 1 : current - 1); }
+  setInterval(() => { nextSlide(); }, 5000);
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('.wishlist-form');  // use class for clarity
+
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();  // STOP redirect
+
+            const url = form.action;
+            const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'   // tells Django it's AJAX
+                },
+                credentials: 'same-origin',
+                body: new FormData(form)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'added') {
+                    const btn = form.querySelector('.wishlist');
+                    btn.classList.add('active');   // optional visual feedback
+                    // Optionally disable the button
+                    // btn.disabled = true;
+                } else {
+                    alert('Item already in wishlist');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    });
+});
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const grid = document.getElementById('categoryGrid');
+    const prevBtn = document.getElementById('catPrev');
+    const nextBtn = document.getElementById('catNext');
+
+    if (grid && prevBtn && nextBtn) {
+        const card = grid.querySelector('.category-card');
+        let cardWidth = card ? card.offsetWidth + 30 : 280; // width + gap (30px)
+
+        prevBtn.addEventListener('click', () => {
+            grid.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            grid.scrollBy({ left: cardWidth, behavior: 'smooth' });
+        });
+
+        // Recalculate on window resize (optional)
+        window.addEventListener('resize', () => {
+            if (card) {
+                cardWidth = card.offsetWidth + 30;
+            }
+        });
+    }
+});
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const features = document.querySelectorAll('.why-item');
+    const totalItems = features.length;
+    let currentStep = 0;          // 0 = all hidden, 1 = first visible, 2 = first+second, etc.
+    let loopInterval;
+    let initialTimeout;
+
+    // 1. Show all features initially
+    features.forEach(item => item.style.opacity = '1');
+
+    // 2. After 3 seconds, hide all and start progressive reveal
+    initialTimeout = setTimeout(() => {
+        // Hide all
+        features.forEach(item => item.style.opacity = '0');
+        currentStep = 0;
+
+        // Start loop: each step reveals one more item (accumulating)
+        loopInterval = setInterval(() => {
+            // Advance to next step (1 to totalItems)
+            currentStep = (currentStep + 1) % (totalItems + 1); // 1..4 then 0
+
+            if (currentStep === 0) {
+                // Hide all
+                features.forEach(item => item.style.opacity = '0');
+            } else {
+                // Show items up to currentStep
+                for (let i = 0; i < currentStep; i++) {
+                    features[i].style.opacity = '1';
+                }
+                // Hide any beyond currentStep (in case of wrap)
+                for (let i = currentStep; i < totalItems; i++) {
+                    features[i].style.opacity = '0';
+                }
+            }
+        }, 1500); // time between steps – adjust as desired
+    }, 3000); // initial all-visible duration
+});
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const wrapper = document.getElementById('testWrapper');
+    const boxes = wrapper.querySelectorAll('.testimonial-box');
+    const prevBtn = document.getElementById('testPrev');
+    const nextBtn = document.getElementById('testNext');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        boxes.forEach((box, i) => {
+            box.classList.toggle('active', i === index);
+        });
+        currentIndex = index;
+    }
+
+    prevBtn.addEventListener('click', () => {
+        let index = currentIndex - 1;
+        if (index < 0) index = boxes.length - 1;
+        showSlide(index);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        let index = currentIndex + 1;
+        if (index >= boxes.length) index = 0;
+        showSlide(index);
+    });
+
+    // Show the first testimonial initially
+    if (boxes.length > 0) showSlide(0);
+});
+</script>
+
+{% endblock %}

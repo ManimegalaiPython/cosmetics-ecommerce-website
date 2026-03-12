@@ -1,0 +1,578 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Track Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<style>
+    .track-wrapper {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+    .track-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        padding: 30px;
+    }
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+    .order-id {
+        font-size: 24px;
+        font-weight: 600;
+        color: #F72585;
+    }
+    .order-status {
+        background: #f8f0f5;
+        color: #F72585;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-paid { background: #d4edda; color: #155724; }
+    .status-shipped { background: #cce5ff; color: #004085; }
+    .status-delivered { background: #d1e7dd; color: #0f5132; }
+    
+    .info-row {
+        display: flex;
+        margin-bottom: 15px;
+    }
+    .info-label {
+        width: 140px;
+        font-weight: 600;
+        color: #6c757d;
+    }
+    .info-value {
+        flex: 1;
+    }
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+    }
+    .items-table th {
+        text-align: left;
+        padding: 10px 0;
+        border-bottom: 2px solid #F72585;
+        color: #2E2E2E;
+    }
+    .items-table td {
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .items-table tr:last-child td {
+        border-bottom: none;
+    }
+    .product-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 15px;
+    }
+    .product-detail {
+        display: flex;
+        align-items: center;
+    }
+    .product-name {
+        font-weight: 600;
+    }
+    .product-meta {
+        font-size: 13px;
+        color: #9A9AA5;
+    }
+    .total-row {
+        margin-top: 20px;
+        text-align: right;
+        font-size: 18px;
+        font-weight: 600;
+    }
+    .total-amount {
+        color: #F72585;
+        font-size: 22px;
+        margin-left: 15px;
+    }
+    .back-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 25px;
+        background: #F72585;
+        color: white;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .back-btn:hover {
+        background: #d01b6e;
+    }
+    @media (max-width: 600px) {
+        .info-row {
+            flex-direction: column;
+        }
+        .info-label {
+            width: auto;
+            margin-bottom: 5px;
+        }
+    }
+
+       .track-wrapper {
+        max-width: 800px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+    .track-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        padding: 35px;
+    }
+    .product-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #2E2E2E;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    /* Status Timeline */
+    .status-timeline {
+        display: flex;
+        justify-content: space-between;
+        margin: 30px 0 20px;
+        position: relative;
+    }
+    .status-timeline::before {
+        content: '';
+        position: absolute;
+        top: 14px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #e0e0e0;
+        z-index: 1;
+    }
+    .step {
+        position: relative;
+        z-index: 2;
+        background: white;
+        padding: 0 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #9A9AA5;
+        text-align: center;
+    }
+    .step.completed {
+        color: #F72585;
+    }
+    .step.completed::before {
+        content: '✓';
+        display: block;
+        width: 28px;
+        height: 28px;
+        background: #F72585;
+        color: white;
+        border-radius: 50%;
+        margin: 0 auto 8px;
+        line-height: 28px;
+        font-size: 14px;
+    }
+    .step::before {
+        content: '○';
+        display: block;
+        width: 28px;
+        height: 28px;
+        background: white;
+        color: #9A9AA5;
+        border: 2px solid #e0e0e0;
+        border-radius: 50%;
+        margin: 0 auto 8px;
+        line-height: 24px;
+        font-size: 14px;
+    }
+    .status-message {
+        background: #f8f0f5;
+        padding: 15px 20px;
+        border-radius: 10px;
+        color: #F72585;
+        font-weight: 500;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    /* Delivery Details */
+    .delivery-details {
+        background: #fafafa;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 20px;
+    }
+    .delivery-details h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #2E2E2E;
+    }
+    .detail-row {
+        display: flex;
+        margin-bottom: 15px;
+        font-size: 15px;
+    }
+    .detail-label {
+        width: 140px;
+        font-weight: 600;
+        color: #6c757d;
+    }
+    .detail-value {
+        flex: 1;
+        color: #2E2E2E;
+    }
+    .back-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 25px;
+        background: #F72585;
+        color: white;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .back-btn:hover {
+        background: #d01b6e;
+    }
+    @media (max-width: 600px) {
+        .detail-row {
+            flex-direction: column;
+        }
+        .detail-label {
+            width: auto;
+            margin-bottom: 5px;
+        }
+        .status-timeline {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .status-timeline::before {
+            display: none;
+        }
+    }
+    /* ======================= */
+/* TABLET (max-width:1024px) */
+/* ======================= */
+
+@media (max-width:1024px){
+
+.track-wrapper{
+max-width:90%;
+margin:50px auto;
+}
+
+.track-card{
+padding:28px;
+}
+
+.order-id{
+font-size:22px;
+}
+
+.product-title{
+font-size:22px;
+}
+
+.items-table th,
+.items-table td{
+font-size:14px;
+}
+
+.product-img{
+width:55px;
+height:55px;
+}
+
+}
+
+
+/* ======================= */
+/* MOBILE (max-width:768px) */
+/* ======================= */
+
+@media (max-width:768px){
+
+.order-header{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.track-card{
+padding:24px;
+}
+
+.order-id{
+font-size:20px;
+}
+
+.product-title{
+font-size:20px;
+}
+
+.items-table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+.product-img{
+width:50px;
+height:50px;
+}
+
+.total-row{
+font-size:16px;
+}
+
+.total-amount{
+font-size:20px;
+}
+
+.back-btn{
+width:100%;
+text-align:center;
+}
+
+.status-timeline{
+gap:15px;
+}
+
+.step{
+font-size:13px;
+}
+
+}
+
+
+/* ======================= */
+/* SMALL MOBILE (max-width:480px) */
+/* ======================= */
+
+@media (max-width:480px){
+
+.track-wrapper{
+margin:35px auto;
+padding:0 12px;
+}
+
+.track-card{
+padding:20px;
+border-radius:12px;
+}
+
+.order-id{
+font-size:18px;
+}
+
+.order-status{
+font-size:12px;
+padding:6px 12px;
+}
+
+.product-title{
+font-size:18px;
+}
+
+.product-img{
+width:45px;
+height:45px;
+}
+
+.product-name{
+font-size:14px;
+}
+
+.product-meta{
+font-size:12px;
+}
+
+.total-row{
+font-size:15px;
+}
+
+.total-amount{
+font-size:18px;
+}
+
+.step{
+font-size:12px;
+}
+
+.step::before,
+.step.completed::before{
+width:24px;
+height:24px;
+line-height:24px;
+font-size:12px;
+}
+
+.status-message{
+font-size:14px;
+padding:12px 15px;
+}
+
+.delivery-details{
+padding:18px;
+}
+
+.detail-row{
+font-size:14px;
+}
+
+}
+</style>
+
+<div class="track-wrapper">
+    <div class="track-card">
+        <div class="order-header">
+            <span class="order-id">Order #{{ order.id }}</span>
+            <span class="order-status status-{{ order.status }}">{{ order.get_status_display }}</span>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">Order Date:</div>
+            <div class="info-value">{{ order.created_at|date:"F j, Y" }} at {{ order.created_at|time:"g:i A" }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Customer:</div>
+            <div class="info-value">{{ order.full_name }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Email:</div>
+            <div class="info-value">{{ order.email }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Shipping Address:</div>
+            <div class="info-value">{{ order.address }}, {{ order.city }} - {{ order.pincode }}</div>
+        </div>
+
+        <h3 style="margin-top: 30px;">Order Items</h3>
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                <tr>
+                    <td>
+                        <div class="product-detail">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" class="product-img" alt="{{ item.product.name }}">
+                            {% endif %}
+                            <div>
+                                <div class="product-name">{{ item.product.name }}</div>
+                                <div class="product-meta">SKU: {{ item.product.id }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>₹{{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="total-row">
+            <span>Total:</span>
+            <span class="total-amount">₹{{ order.total_amount }}</span>
+        </div>
+
+        
+<div class="track-wrapper">
+    <div class="track-card">
+        <!-- Product Name (first item) -->
+        {% with first_item=order.items.first %}
+            <h2 class="product-title">
+                {% if first_item %}
+                    {{ first_item.product.name }}
+                {% else %}
+                    Order #{{ order.id }}
+                {% endif %}
+            </h2>
+        {% endwith %}
+
+        <!-- Status Timeline -->
+        <div class="status-timeline">
+            <div class="step {% if order.status != 'pending' %}completed{% endif %}">Ordered</div>
+            <div class="step {% if order.status == 'paid' or order.status == 'shipped' or order.status == 'delivered' %}completed{% endif %}">Processing</div>
+            <div class="step {% if order.status == 'shipped' or order.status == 'delivered' %}completed{% endif %}">Shipped</div>
+        </div>
+
+        <!-- Status Message -->
+        <p class="status-message">
+            {% if order.status == 'pending' %}
+                Your order has been placed and is being processed.
+            {% elif order.status == 'paid' %}
+                Your order is currently packed and ready to ship.
+            {% elif order.status == 'shipped' %}
+                Your order is currently out for delivery and will reach you by 6:00 PM.
+            {% elif order.status == 'delivered' %}
+                Your order has been delivered. Thank you for shopping with us!
+            {% endif %}
+        </p>
+
+        <!-- Delivery Details -->
+        <div class="delivery-details">
+            <h3>Delivery Details</h3>
+            <div class="detail-row">
+                <span class="detail-label">Order Number</span>
+                <span class="detail-value">#{{ order.id }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Shipping Address</span>
+                <span class="detail-value">{{ order.address }}, {{ order.city }} - {{ order.pincode }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Shipping Method</span>
+                <span class="detail-value">
+                    {% if order.shipping_method %}
+                        {{ order.shipping_method }}
+                    {% else %}
+                        Standard Delivery (3-5 Business days)
+                    {% endif %}
+                </span>
+            </div>
+            <!-- Optional: Add phone if available -->
+            {% if order.phone %}
+            <div class="detail-row">
+                <span class="detail-label">Contact</span>
+                <span class="detail-value">{{ order.phone }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <a href="javascript:history.back()" class="back-btn">← Go Back</a>
+    </div>
+</div>
+{% endblock %}

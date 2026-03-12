@@ -1,0 +1,353 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Products</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Inter;
+background:#F3F3F3;
+color:#2E2E2E;
+}
+
+.page{
+display:grid;
+grid-template-columns:260px 1fr;
+gap:30px;
+padding:40px;
+}
+
+/* Sidebar */
+
+.sidebar{
+background:white;
+border-radius:14px;
+padding:20px;
+height:fit-content;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.filter-title-main{
+font-family:Poppins;
+margin-bottom:15px;
+font-size:18px;
+}
+
+.filter-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.dropdown-header{
+padding:12px 5px;
+font-weight:600;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+border-top:1px solid #D9D9D9;
+}
+
+.dropdown-content{
+display:none;
+}
+
+.dropdown-content td{
+padding:10px 5px;
+}
+
+.dropdown-content label{
+display:block;
+font-size:14px;
+color:#9A9AA5;
+margin-bottom:6px;
+cursor:pointer;
+}
+
+/* Products */
+
+.products-area{
+width:100%;
+}
+
+.products-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.products-header h2{
+font-family:Poppins;
+font-size:22px;
+}
+
+.sort-btn{
+border:1px solid #D9D9D9;
+background:white;
+padding:10px 16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:16px;
+padding:18px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+position:relative;
+transition:0.2s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:contain;
+margin-bottom:12px;
+}
+
+.card h4{
+font-family:Poppins;
+font-size:16px;
+margin-bottom:4px;
+}
+
+.card p{
+font-size:14px;
+color:#9A9AA5;
+margin-bottom:6px;
+}
+
+.rating{
+font-size:13px;
+margin-bottom:8px;
+}
+
+.price{
+font-weight:600;
+margin-bottom:10px;
+}
+
+.add-btn{
+width:100%;
+border:none;
+padding:10px;
+border-radius:8px;
+background:linear-gradient(90deg,#FF6FAE,#FF4D94,#F72585);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.wishlist{
+position:absolute;
+bottom:20px;
+right:20px;
+width:34px;
+height:34px;
+border-radius:50%;
+border:1px solid #D9D9D9;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#4147D5;
+cursor:pointer;
+background:white;
+}
+
+.no-products{
+padding:40px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+<h3 class="filter-title-main">
+<i class="fa-solid fa-sliders"></i> Filter
+</h3>
+
+<table class="filter-table">
+
+<tr>
+<td class="dropdown-header">
+Categories
+<i class="fa-solid fa-angle-down"></i>
+</td>
+</tr>
+
+<tr class="dropdown-content">
+<td>
+
+{% for category in categories %}
+
+<label>
+<input type="checkbox" class="category-filter" value="{{category.slug}}">
+{{category.name}}
+</label>
+
+{% endfor %}
+
+</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- ================= PRODUCTS ================= -->
+
+<div class="products-area">
+
+<div class="products-header">
+
+<h2>All Products</h2>
+
+<select class="sort-btn" id="sortSelect">
+<option value="">Sort By</option>
+<option value="low">Price Low to High</option>
+<option value="high">Price High to Low</option>
+</select>
+
+</div>
+
+<div class="grid" id="productGrid">
+
+{% for product in products %}
+
+<div class="card"
+data-category="{{product.category.slug}}"
+data-price="{{product.price}}">
+
+<a href="{% url 'store:product_detail' product.id %}">
+<img src="{{product.image.url}}" alt="{{product.name}}">
+</a>
+
+<h4>{{product.name}}</h4>
+
+<p>{{product.description|truncatewords:8}}</p>
+
+<div class="rating">⭐ 4.5</div>
+
+<div class="price">₹{{product.price}}</div>
+
+<a href="{% url 'store:add_to_cart' product.id %}">
+<button class="add-btn">Add to cart</button>
+</a>
+
+<a href="{% url 'store:add_to_wishlist' product.id %}">
+<div class="wishlist">
+<i class="fa-regular fa-heart"></i>
+</div>
+</a>
+
+</div>
+
+{% empty %}
+
+<div class="no-products">
+No products available.
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* FILTER DROPDOWN */
+
+document.querySelectorAll(".dropdown-header").forEach(header=>{
+header.addEventListener("click",function(){
+
+let row=this.parentElement.nextElementSibling
+
+row.style.display=
+row.style.display==="table-row"?"none":"table-row"
+
+})
+})
+
+
+/* SORT PRODUCTS */
+
+document.getElementById("sortSelect").addEventListener("change",function(){
+
+let grid=document.getElementById("productGrid")
+
+let cards=[...grid.children]
+
+if(this.value==="low"){
+cards.sort((a,b)=>a.dataset.price-b.dataset.price)
+}
+
+if(this.value==="high"){
+cards.sort((a,b)=>b.dataset.price-a.dataset.price)
+}
+
+cards.forEach(card=>grid.appendChild(card))
+
+})
+
+
+/* CATEGORY FILTER */
+
+document.querySelectorAll(".category-filter").forEach(box=>{
+box.addEventListener("change",filterProducts)
+})
+
+function filterProducts(){
+
+let selected=[...document.querySelectorAll(".category-filter:checked")]
+.map(e=>e.value)
+
+document.querySelectorAll(".card").forEach(card=>{
+
+let match=!selected.length || selected.includes(card.dataset.category)
+
+card.style.display=match?"block":"none"
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
